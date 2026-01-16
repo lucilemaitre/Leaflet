@@ -1,0 +1,87 @@
+#map{position:absolute; top:50px; bottom:0; width:99%;}
+
+
+#bandeau {width:100%; height:50px; background-color:#009999;}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandeau Stylé avec Emojis</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; padding-top: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100vh; }
+        #bandeau {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(-100%);
+            transition: transform 0.5s ease-out;
+            z-index: 9999;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        #bandeau.ouvert { transform: translateY(0); }
+        #bandeau.ferme { transform: translateY(-110%); }
+        .contenu { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+        }
+        .emoji {
+            font-size: 24px;
+            animation: bounce 2s infinite, glow 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff6b6b; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #48dbfb; }
+        }
+        #fermer {
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.3s;
+            user-select: none;
+        }
+        #fermer:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <div id="bandeau">
+        <div class="contenu">
+            🚀 Bienvenue sur mon site stylé ! ✨
+        </div>
+        <span id="fermer">❌</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bandeau = document.getElementById('bandeau');
+            bandeau.classList.add('ouvert');
+
+            document.getElementById('fermer').addEventListener('click', function() {
+                bandeau.classList.remove('ouvert');
+                bandeau.classList.add('ferme');
+            });
+        });
+    </script>
+</body>
+</html>
